@@ -1,0 +1,348 @@
+using L1;
+using System;
+class Program
+{
+    static void Main(string[] args)
+    {
+        Salary salary = new Salary();
+        Console.WriteLine(salary.BasicSalary);
+        salary.BasicSalary = 5000;
+        Console.WriteLine(salary.BasicSalary);
+        salary.BasicSalary = -3000;
+        Console.WriteLine(salary.BasicSalary);
+        
+        //salary.allowances = 1000;
+        //salary.CalculateNetSalary();
+
+        //Salary sali = new Salary();
+        //sali.BasicSalary = 3000;
+        //sali.allowances = 400;
+        //sali.CalculateNetSalary();
+    }
+
+}
+
+
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace L1
+{
+    public class Salary
+    {
+        private double basicSalary;
+        private double allowances;
+        private double netSalary;
+
+        //public double getBasicSalary() { return basicSalary; }
+
+        //public void setBasicSalary(double basicSalary) { this.basicSalary = basicSalary;} 
+
+
+        //public double getAllowances()
+        //{
+        //    return allowances;
+        //}
+
+        //public void setAllowances(double allowances)
+        //{
+        //    this.allowances = allowances;
+        //}
+
+        //public double getBasic => basicSalary;
+
+        //public void setBasic(double basic) => basicSalary = basic;
+
+        public double BasicSalary { get => basicSalary;
+            set
+            {
+                if (value > 0)
+                {
+                    basicSalary = value;
+                }
+                else
+                {
+                    basicSalary = 1000;
+                }
+            }
+            }
+        public double Allowances
+        {
+            get => allowances;
+            set
+            {
+                if (value>=0 || value > 0)
+                {
+                    allowances = value;
+                }
+
+            }
+        }
+
+        public Salary(double basicSalary, double allowances)
+        {
+            this.BasicSalary = basicSalary;
+            this.Allowances = allowances;
+            netSalary = 0.0;
+
+
+        }
+
+        public Salary(double basicSalary) : this(basicSalary, 0.0)
+        {
+        }
+
+        public Salary() : this(0.0)
+        {
+            //basicSalary = 0.0;
+            //allowances = 0.0;
+            //netSalary= 0.0;
+        }
+
+        public double CalculateNetSalary()
+        {
+            netSalary = BasicSalary + Allowances;
+            Console.WriteLine(netSalary);
+            return netSalary;
+        }
+
+    }
+
+}
+
+
+
+using L1;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    public class PaySlip
+    {
+        private int year;
+        private int month;
+        private Salary salary = new Salary();
+        
+
+        public int Year { get => year;
+            set
+            {
+                if (value > 2000 && value < 2026)
+                {
+                    year = value;
+                }
+            }
+        }
+        public int Month { get => month;
+            set
+            {
+
+                if (value >= 1 && value <= 12)
+                {
+                    month = value;
+                }
+            }
+        }
+
+        public Salary Salary { get => salary; set => salary = value; }
+
+        public PaySlip(int year, int month,Salary salary)
+        {
+            this.Year = year;
+            this.Month = month;
+            this.Salary = salary;
+        }
+
+        public PaySlip(): this(2001, 11, new Salary()) { }
+    }
+}
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    public class Payroll
+    {
+        private Employee employee;
+        private PaySlip[] paySlip;
+        public Payroll()
+        {
+
+        }
+
+        public void processSalary()
+        {
+
+        }
+    }
+}
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    public class ParmanatEmployee :Employee 
+    {
+        private double bonus;
+
+        public double Bonus { get => bonus; set => bonus = value; }
+
+        public ParmanatEmployee(Department department): base(department) { }
+
+        
+    }
+}
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    public class Employee
+    {
+        private string id;
+        private string name;
+        private string status;
+        private string appointmentDate;
+        private Department department;
+
+
+        public string Id { get => id; set => id = value; }
+        public string Name { get => name; set => name = value; }
+        public string Status { get => status; set => status = value; }
+        public string AppointmentDate { get => appointmentDate; set => appointmentDate = value; }
+        public Department Department { get => department; set => department = value; }
+
+        public Employee(string id, string name, string status, string appoinmentDate,Department department)
+        {
+            this.Id = id;
+            this.Name = name;
+            this.Status = status;
+            this.AppointmentDate = appoinmentDate;
+        }
+
+        public Employee(string id, string name,Department departmnet): this(id, name, "Active", "No date", departmnet) {}
+
+        public Employee(string id,Department department): this(id, "No name",department) { }
+
+        public Employee(Department department): this("000",department) { }
+
+        public void printProfile()
+        {
+            Console.WriteLine(id);
+            Console.WriteLine(name);
+            Console.WriteLine(status);
+            Console.WriteLine(appointmentDate);
+        }
+    }
+}
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    public class Department
+    {
+        private string name;
+        private string code;
+        private Employee[] employees;
+     
+
+        public string Name { get => name; set => name = value; }
+        public string Code { get => code; set => code = value; }
+
+        public Department(string name, string code)
+        {
+            this.Name = name;
+            this.Code = code;
+        }
+        public Department(): this("000", "Default") { }
+
+        public void addEmployee(Employee employee)
+        {
+            if (employee == null)
+            {
+                employees = new Employee[1];
+                employees[0] = employee;
+
+            }
+            else
+            {
+                Employee[] temp = new Employee[employees.Length + 1];
+                for(int i= 0; i < temp.Length; i++)
+                {
+                    temp[i] = employees[i];
+                }
+                temp[temp.Length-1] = employee;
+                employees = temp;
+            }
+         
+        }
+
+
+
+     
+    }
+}
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    public class ContractEmployee : Employee
+    {
+        private double hourlyRate;
+
+        public double HourlyRate { get => hourlyRate; set => hourlyRate = value; }
+
+        public ContractEmployee(Department department): base(department) { }
+   
+    }
+}
+
+
+
+
